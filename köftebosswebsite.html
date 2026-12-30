@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Köfte Boss — Sahil Yolunda, Denize Karşı Köfte Ustası</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ceviz: {
+              koyu: '#1a120d',
+              orta: '#261b14',
+              acik: '#38271c',
+            },
+            krem: {
+              acik: '#f1e9d8',
+              orta: '#d8cbb4',
+              koyu: '#b5a489',
+            },
+            kiremit: {
+              ana: '#8f3326',
+              parlak: '#a83f2f',
+              koyu: '#6e2319',
+            },
+            pirinc: {
+              ana: '#b99a62',
+              parlak: '#e8c98c',
+              koyu: '#8c703e',
+            }
+          },
+          fontFamily: {
+            serif: ['"Palatino Linotype"', '"Book Antiqua"', 'Palatino', 'Georgia', 'serif'],
+            sans: ['"Segoe UI"', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Doğal ahşap / kömür ızgara dokulu arka plan */
+    body {
+      background-color: #1a120d;
+      color: #f1e9d8;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(185, 154, 98, 0.08) 0%, transparent 60%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(38, 27, 20, 0.4) 0px,
+          rgba(38, 27, 20, 0.4) 2px,
+          transparent 2px,
+          transparent 48px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 240, 215, 0.02) 0px,
+          rgba(255, 240, 215, 0.02) 1px,
+          transparent 1px,
+          transparent 24px
+        );
+      scroll-behavior: smooth;
+    }
+
+    /* Yumuşak duman/buhar efekti */
+    @keyframes steamDrift {
+      0% { transform: translateY(0) scaleX(1); opacity: 0.04; }
+      50% { transform: translateY(-20px) scaleX(1.08); opacity: 0.08; }
+      100% { transform: translateY(0) scaleX(1); opacity: 0.04; }
+    }
+    .steam-layer {
+      animation: steamDrift 12s ease-in-out infinite;
+    }
+
+    /* Pirinç çerçeve detayı */
+    .brass-frame {
+      border: 2px solid #8c703e;
+      box-shadow:
+        0 0 0 4px #261b14,
+        0 0 0 6px #b99a62,
+        0 20px 50px rgba(0, 0, 0, 0.75),
+        inset 0 0 20px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Karta özel esnaf lokantası gölgesi */
+    .taverna-card {
+      background: linear-gradient(145deg, #261b14 0%, #1e1510 100%);
+      border: 1px solid rgba(185, 154, 98, 0.35);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .taverna-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(232, 201, 140, 0.75);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    /* İnce ızgara ayırıcı */
+    .grill-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #8c703e 20%, #e8c98c 50%, #8c703e 80%, transparent);
+      opacity: 0.55;
+    }
+
+    /* Hibrit tam ekran modu (CSS tabanlı tam pencere) */
+    body.has-fullscreen {
+      overflow: hidden !important;
+    }
+    body.has-fullscreen header,
+    body.has-fullscreen footer,
+    body.has-fullscreen .controls-bar,
+    body.has-fullscreen #haritalar,
+    body.has-fullscreen #kontroller,
+    body.has-fullscreen #hakkinda {
+      display: none !important;
+    }
+    #gameContainer.is-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 99999 !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background-color: #140d09 !important;
+    }
+    #gameContainer.is-fullscreen #exitFullscreenBtn {
+      display: inline-flex !important;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+
+  <!-- Arka Plan Dekoratif Sahil Ufuk Çizgisi ve Duman SVG -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <svg class="steam-layer absolute -top-24 left-1/4 w-[600px] h-[400px] text-krem-acik" viewBox="0 0 400 200" fill="none">
+      <path d="M50 180 C90 120, 40 60, 120 20 C200 -20, 260 60, 320 10" stroke="currentColor" stroke-width="28" stroke-linecap="round" opacity="0.25"/>
+      <path d="M160 190 C210 130, 170 70, 240 30" stroke="currentColor" stroke-width="20" stroke-linecap="round" opacity="0.18"/>
+    </svg>
+    <svg class="absolute bottom-0 left-0 w-full h-40 opacity-[0.06] text-pirinc-parlak" viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none">
+      <path d="M0 110 Q 180 70, 360 105 T 720 100 T 1080 115 T 1440 90 L 1440 160 L 0 160 Z" fill="currentColor"/>
+      <path d="M0 130 Q 240 110, 480 125 T 960 120 T 1440 130" stroke="currentColor" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <!-- ÜST KISIM (HEADER) -->
+  <header class="relative z-10 border-b border-pirinc-koyu/50 bg-ceviz-koyu/90 backdrop-blur-sm sticky top-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <!-- Logo ve Başlık -->
+      <a href="#oyna" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-kiremit-parlak to-kiremit-koyu border border-pirinc-ana flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+          <!-- Sade Izgara SVG İkonu -->
+          <svg class="w-6 h-6 text-pirinc-parlak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 11h16M4 15h16M6 7c0-1.5 1-2.5 1-4M12 7c0-1.5 1-2.5 1-4M18 7c0-1.5 1-2.5 1-4"/>
+            <path d="M6 19l-1 2M18 19l1 2" opacity="0.85"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-pirinc-parlak leading-none">
+            Köfte Boss
+          </h1>
+          <p class="text-xs sm:text-sm text-krem-orta/90 mt-1 italic font-serif">
+            Sahil yolunda, denize karşı köfte ustası
+          </p>
+        </div>
+      </a>
+
+      <!-- Menü -->
+      <nav class="flex flex-wrap items-center justify-center gap-2 sm:gap-6 text-sm font-medium">
+        <a href="#oyna" class="px-3 py-1.5 rounded text-krem-acik hover:text-pirinc-parlak hover:bg-ceviz-acik/60 transition-colors">Oyna</a>
+        <a href="#kontroller" class="px-3 py-1.5 rounded text-krem-orta hover:text-pirinc-parlak hover:bg-ceviz-acik/60 transition-colors">Kontroller</a>
+        <a href="#haritalar" class="px-3 py-1.5 rounded text-krem-orta hover:text-pirinc-parlak hover:bg-ceviz-acik/60 transition-colors">Haritalar</a>
+        <a href="#hakkinda" class="px-3 py-1.5 rounded text-krem-orta hover:text-pirinc-parlak hover:bg-ceviz-acik/60 transition-colors">Hakkında</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-grow">
+
+    <!-- 1. OYUN PENCERESİ (ANA BÖLÜM) -->
+    <section id="oyna" class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-10">
+      <!-- Giriş Başlığı -->
+      <div class="text-center mb-6 sm:mb-8">
+        <span class="inline-block px-3 py-1 text-xs uppercase tracking-widest text-pirinc-parlak border border-pirinc-koyu/70 rounded-full bg-ceviz-orta/80 mb-3">
+          Kömür Ateşi Hazır
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-krem-acik">
+          Tezgahın Başına Geç
+        </h2>
+        <p class="text-krem-orta max-w-2xl mx-auto mt-2 text-sm sm:text-base">
+          Izgarayı yak, köfteleri tam kıvamında çevir, müşterileri memnun et ve sahil yolunun en usta köftecisi ol.
+        </p>
+      </div>
+
+      <!-- Ahşap / Pirinç Çerçeveli Oyun Kutusu -->
+      <div class="brass-frame rounded-xl overflow-hidden bg-ceviz-orta">
+        <!-- 16:9 Oyun Ekranı Kapsayıcısı -->
+        <div id="gameContainer" class="relative w-full aspect-video bg-[#140d09]">
+          <!-- Tam Ekranda Sağ Üstte Görünen Çıkış Butonu -->
+          <button
+            type="button"
+            id="exitFullscreenBtn"
+            class="hidden fixed top-4 right-4 z-[100000] items-center gap-2 px-4 py-2 rounded-lg bg-ceviz-koyu/85 hover:bg-kiremit-ana border border-pirinc-ana/80 text-krem-acik text-xs sm:text-sm font-semibold shadow-2xl backdrop-blur-md transition cursor-pointer"
+            title="Tam ekrandan çık (F11)"
+          >
+            <svg class="w-4 h-4 text-pirinc-parlak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3v3a2 2 0 0 1-2 2H3"/>
+              <path d="M21 8h-3a2 2 0 0 1-2-2V3"/>
+              <path d="M3 16h3a2 2 0 0 1 2 2v3"/>
+              <path d="M16 21v-3a2 2 0 0 1 2-2h3"/>
+            </svg>
+            Tam Ekrandan Çık (F11)
+          </button>
+
+          <iframe
+            id="gameFrame"
+            src="kofte-boss-v66.html"
+            class="w-full h-full border-0 block"
+            allowfullscreen
+            allow="gamepad *; fullscreen *; autoplay *; clipboard-write *"
+            title="Köfte Boss Oyunu"
+          ></iframe>
+
+          <!-- Yalnızca tam ekran (.is-fullscreen) modunda görünen çıkış butonu -->
+          <button
+            type="button"
+            id="exitFullscreenBtn"
+            class="fixed top-4 right-4 z-[100000] items-center gap-2 px-4 py-2 rounded-lg bg-ceviz-koyu/85 hover:bg-kiremit-ana border border-pirinc-parlak/70 text-krem-acik text-xs sm:text-sm font-semibold shadow-xl backdrop-blur-sm transition cursor-pointer"
+            title="Tam Ekrandan Çık (F11)"
+          >
+            <svg class="w-4 h-4 text-pirinc-parlak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3v3a2 2 0 0 1-2 2H3"/>
+              <path d="M21 8h-3a2 2 0 0 1-2-2V3"/>
+              <path d="M3 16h3a2 2 0 0 1 2 2v3"/>
+              <path d="M16 21v-3a2 2 0 0 1 2-2h3"/>
+            </svg>
+            Tam Ekrandan Çık (F11)
+          </button>
+
+          <!-- Dosya Bulunamadığında / Bilgilendirme Katmanı -->
+          <div
+            id="fallbackOverlay"
+            class="hidden absolute inset-0 bg-ceviz-koyu/95 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-20"
+          >
+            <div class="w-16 h-16 rounded-full border-2 border-pirinc-ana bg-kiremit-koyu/40 flex items-center justify-center mb-4">
+              <svg class="w-8 h-8 text-pirinc-parlak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl text-pirinc-parlak font-bold mb-2">
+              Oyun Dosyası Bekleniyor
+            </h3>
+            <p class="text-krem-orta text-sm sm:text-base max-w-md mb-5">
+              <code class="px-1.5 py-0.5 rounded bg-ceviz-acik text-pirinc-parlak text-xs">kofte-boss-v66.html</code> dosyası aynı klasörde bulunamadıysa veya tarayıcınız yerel dosyayı engelliyorsa, aşağıdaki butondan dosyayı doğrudan seçip oynayabilirsiniz.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <label for="fileInput" class="cursor-pointer px-5 py-2.5 rounded-lg bg-gradient-to-b from-kiremit-parlak to-kiremit-ana border border-pirinc-ana/70 text-krem-acik font-medium text-sm shadow-lg hover:brightness-110 transition">
+                Kendi HTML Dosyanı Seç
+              </label>
+              <button
+                type="button"
+                onclick="hideOverlay()"
+                class="px-4 py-2.5 rounded-lg bg-ceviz-acik border border-pirinc-koyu text-krem-orta text-sm hover:text-krem-acik transition"
+              >
+                Ekranı Göster
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Başlatma / Bilgi Çubuğu (Oyun Çerçevesinin Hemen Altında) -->
+        <div class="controls-bar bg-gradient-to-r from-ceviz-koyu via-ceviz-orta to-ceviz-koyu border-t-2 border-pirinc-koyu/70 px-4 sm:px-5 py-3 flex flex-col gap-2.5">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-xs sm:text-sm text-krem-orta">
+              <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-pirinc-ana animate-pulse"></span>
+              <span id="statusText" class="truncate max-w-[260px] sm:max-w-xs">
+                Yüklenen: <strong class="text-krem-acik font-normal">kofte-boss-v66.html</strong>
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+              <!-- Gizli dosya seçici -->
+              <input type="file" id="fileInput" accept=".html,.htm" class="hidden">
+
+              <label
+                for="fileInput"
+                class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ceviz-acik border border-pirinc-koyu/80 text-krem-acik text-xs sm:text-sm font-medium hover:border-pirinc-parlak hover:text-pirinc-parlak transition"
+                title="Bilgisayarındaki kofte-boss-v66.html dosyasını seç"
+              >
+                <svg class="w-4 h-4 text-pirinc-ana" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                Kendi HTML Dosyanı Seç
+              </label>
+
+              <button
+                type="button"
+                id="restartBtn"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ceviz-acik border border-pirinc-koyu/80 text-krem-acik text-xs sm:text-sm font-medium hover:border-pirinc-parlak hover:text-pirinc-parlak transition"
+                title="Oyunu yeniden başlat"
+              >
+                <svg class="w-4 h-4 text-pirinc-ana" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                  <path d="M3 3v5h5"/>
+                </svg>
+                Yeniden Başlat
+              </button>
+
+              <button
+                type="button"
+                id="fullscreenBtn"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-b from-kiremit-parlak to-kiremit-ana border border-pirinc-ana text-krem-acik text-xs sm:text-sm font-semibold shadow hover:brightness-110 transition"
+                title="Tam ekran oyna (F11)"
+              >
+                <svg class="w-4 h-4 text-pirinc-parlak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+                  <path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+                  <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
+                  <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+                </svg>
+                Tam Ekran
+              </button>
+            </div>
+          </div>
+
+          <!-- Alt Bilgi Notu -->
+          <p class="text-[11px] sm:text-xs text-krem-koyu/90 text-center sm:text-left border-t border-pirinc-koyu/30 pt-2">
+            Not: <strong>Tam Ekran</strong> veya <strong>F11</strong> ile hem tarayıcı tam ekranı hem tam pencere modu açılır. <strong>ESC</strong> gerçek tam ekrandan çıksa da oyun tam pencere kalmaya devam eder; tamamen çıkmak için yalnızca <strong>F11</strong> tuşunu veya sağ üstteki çıkış butonunu kullanın.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-5xl mx-auto px-4"><div class="grill-divider"></div></div>
+
+    <!-- 2. HARİTALAR BÖLÜMÜ -->
+    <section id="haritalar" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="text-center mb-10">
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pirinc-parlak">Haritalar</h2>
+        <p class="text-krem-orta mt-2 text-sm sm:text-base max-w-xl mx-auto">
+          Dört farklı şehir ve atmosferde kendi köfte dükkanını işlet.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <!-- Harita 1: Akçaabat Sahili -->
+        <article class="taverna-card rounded-xl p-5 flex flex-col">
+          <div class="w-full h-32 rounded-lg bg-gradient-to-b from-[#2b3b42] via-[#3a4a4e] to-[#261b14] border border-pirinc-koyu/50 mb-4 overflow-hidden relative flex items-end justify-center">
+            <svg class="w-full h-full" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice">
+              <circle cx="185" cy="36" r="14" fill="#e8c98c" opacity="0.85"/>
+              <path d="M0 78 Q 60 66, 120 76 T 240 70 L 240 120 L 0 120 Z" fill="#1e3d42"/>
+              <path d="M0 90 Q 45 84, 90 92 T 180 88 T 240 94" stroke="#d8cbb4" stroke-width="1.5" fill="none" opacity="0.5"/>
+              <rect x="0" y="96" width="240" height="24" fill="#3b2c22"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-krem-acik mb-1">Akçaabat Sahili</h3>
+          <p class="text-xs uppercase tracking-wider text-pirinc-ana mb-2">Sahil Yolu</p>
+          <p class="text-sm text-krem-orta leading-relaxed">
+            Sahil yolunda, denize karşı kömür ateşinde efsane Akçaabat köftesi.
+          </p>
+        </article>
+
+        <!-- Harita 2: Uzungöl Yaylası -->
+        <article class="taverna-card rounded-xl p-5 flex flex-col">
+          <div class="w-full h-32 rounded-lg bg-gradient-to-b from-[#273830] via-[#33483c] to-[#1a120d] border border-pirinc-koyu/50 mb-4 overflow-hidden relative">
+            <svg class="w-full h-full" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice">
+              <path d="M0 75 L45 35 L95 75 Z" fill="#203028"/>
+              <path d="M70 75 L130 22 L195 75 Z" fill="#283d32"/>
+              <path d="M160 75 L210 38 L240 70 L240 75 Z" fill="#1c2a23"/>
+              <rect x="0" y="75" width="240" height="45" fill="#2b4542"/>
+              <path d="M20 92 Q 60 88, 100 92" stroke="#f1e9d8" stroke-width="1" opacity="0.35"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-krem-acik mb-1">Uzungöl Yaylası</h3>
+          <p class="text-xs uppercase tracking-wider text-pirinc-ana mb-2">Yayla Havası</p>
+          <p class="text-sm text-krem-orta leading-relaxed">
+            Göl kenarında, çamların arasında serin yayla esintisi eşliğinde servis.
+          </p>
+        </article>
+
+        <!-- Harita 3: İstanbul Boğazı -->
+        <article class="taverna-card rounded-xl p-5 flex flex-col">
+          <div class="w-full h-32 rounded-lg bg-gradient-to-b from-[#3b2926] via-[#59352b] to-[#1e1510] border border-pirinc-koyu/50 mb-4 overflow-hidden relative">
+            <svg class="w-full h-full" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice">
+              <path d="M0 80 L240 80" stroke="#e8c98c" stroke-width="2" opacity="0.7"/>
+              <rect x="52" y="34" width="6" height="46" fill="#d8cbb4" opacity="0.8"/>
+              <rect x="182" y="34" width="6" height="46" fill="#d8cbb4" opacity="0.8"/>
+              <path d="M0 78 Q 26 60, 55 36 Q 120 82, 185 36 Q 214 60, 240 78" stroke="#e8c98c" stroke-width="1.5" fill="none" opacity="0.75"/>
+              <rect x="0" y="84" width="240" height="36" fill="#233138"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-krem-acik mb-1">İstanbul Boğazı</h3>
+          <p class="text-xs uppercase tracking-wider text-pirinc-ana mb-2">Boğaz Manzarası</p>
+          <p class="text-sm text-krem-orta leading-relaxed">
+            Köprüye karşı, Boğaz havasında vapurlar geçerken sıcacık ekmek arası.
+          </p>
+        </article>
+
+        <!-- Harita 4: Kapadokya -->
+        <article class="taverna-card rounded-xl p-5 flex flex-col">
+          <div class="w-full h-32 rounded-lg bg-gradient-to-b from-[#4f3224] via-[#784831] to-[#261b14] border border-pirinc-koyu/50 mb-4 overflow-hidden relative">
+            <svg class="w-full h-full" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice">
+              <!-- Balonlar -->
+              <circle cx="62" cy="34" r="10" fill="#a83f2f"/>
+              <circle cx="176" cy="28" r="8" fill="#e8c98c"/>
+              <circle cx="132" cy="46" r="6" fill="#d8cbb4" opacity="0.85"/>
+              <!-- Peribacaları -->
+              <path d="M0 120 L25 82 L40 60 L58 82 L75 120 Z" fill="#4a2e20"/>
+              <path d="M90 120 L115 74 L132 54 L148 76 L172 120 Z" fill="#3d2519"/>
+              <path d="M180 120 L205 84 L225 66 L240 84 L240 120 Z" fill="#4a2e20"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-krem-acik mb-1">Kapadokya</h3>
+          <p class="text-xs uppercase tracking-wider text-pirinc-ana mb-2">Tarihi Vadi</p>
+          <p class="text-sm text-krem-orta leading-relaxed">
+            Peribacaları ve gökyüzündeki balonlar arasında gün batımında ızgara keyfi.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <div class="max-w-5xl mx-auto px-4"><div class="grill-divider"></div></div>
+
+    <!-- 3. KONTROLLER BÖLÜMÜ -->
+    <section id="kontroller" class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="text-center mb-10">
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pirinc-parlak">Kontroller</h2>
+        <p class="text-krem-orta mt-2 text-sm sm:text-base">
+          Klavye, fare, oyun kolu ve mobil dokunmatik ekran ile kolay kullanım.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <div class="taverna-card rounded-xl p-4 sm:p-5 flex items-start gap-4">
+          <div class="shrink-0 flex items-center gap-1">
+            <kbd class="px-2.5 py-1.5 rounded bg-ceviz-koyu border border-pirinc-ana/70 text-pirinc-parlak font-serif text-xs sm:text-sm font-bold shadow">WASD</kbd>
+          </div>
+          <div>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-krem-acik">Hareket ve Bakış</h3>
+            <p class="text-sm text-krem-orta mt-0.5">
+              <strong>WASD</strong> ile yürü, <strong>Shift</strong> ile koş, <strong>Fare</strong> ile etrafa bak.
+            </p>
+          </div>
+        </div>
+
+        <div class="taverna-card rounded-xl p-4 sm:p-5 flex items-start gap-4">
+          <div class="shrink-0 flex items-center gap-1">
+            <kbd class="px-2.5 py-1.5 rounded bg-kiremit-ana border border-pirinc-ana/70 text-krem-acik font-serif text-xs sm:text-sm font-bold shadow">Sol Tık / E</kbd>
+          </div>
+          <div>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-krem-acik">Etkileşim</h3>
+  <!-- SAYFA ETKİLEŞİMLERİ -->
+  <script>
+    (function () {
+      const gameContainer = document.getElementById('gameContainer');
+      const gameFrame = document.getElementById('gameFrame');
+      const fileInput = document.getElementById('fileInput');
+      const restartBtn = document.getElementById('restartBtn');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const exitFullscreenBtn = document.getElementById('exitFullscreenBtn');
+      const fallbackOverlay = document.getElementById('fallbackOverlay');
+      const statusText = document.getElementById('statusText');
+      const statusDot = document.getElementById('statusDot');
+
+      let currentObjectUrl = null;
+      let currentFileName = 'kofte-boss-v66.html';
+
+      function setStatus(message, isReady) {
+        statusText.innerHTML = message;
+        if (isReady) {
+          statusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+        } else {
+          statusDot.className = 'w-2.5 h-2.5 rounded-full bg-pirinc-ana animate-pulse';
+        }
+      }
+
+      window.hideOverlay = function () {
+        fallbackOverlay.classList.add('hidden');
+      };
+
+      function showOverlay() {
+        fallbackOverlay.classList.remove('hidden');
+      }
+
+      // Yerel HTML içine navigator.getGamepads güvenlik sarmalayıcısı enjekte et
+      function injectGamepadSafety(htmlContent) {
+        const safeScript =
+          '<script>(function(){try{if(navigator&&typeof navigator.getGamepads==="function"){const _orig=navigator.getGamepads.bind(navigator);navigator.getGamepads=function(){try{return _orig();}catch(e){return [];}};}}catch(e){}})();<\/script>';
+        if (/<\/head>/i.test(htmlContent)) {
+          return htmlContent.replace(/<\/head>/i, safeScript + '</head>');
+        }
+        return safeScript + htmlContent;
+      }
+
+      // Yerel dosya seçildiğinde getGamepads koruması ekleyerek Blob URL ile iframe'e yükle
+      fileInput.addEventListener('change', function (event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          if (currentObjectUrl) {
+            URL.revokeObjectURL(currentObjectUrl);
+          }
+
+          const rawHtml = String(e.target.result || '');
+          const patchedHtml = injectGamepadSafety(rawHtml);
+          const blob = new Blob([patchedHtml], { type: 'text/html;charset=utf-8' });
+
+          currentObjectUrl = URL.createObjectURL(blob);
+          currentFileName = file.name;
+          gameFrame.src = currentObjectUrl;
+          window.hideOverlay();
+          setStatus('Yüklenen: <strong class="text-krem-acik font-normal">' + escapeHtml(currentFileName) + '</strong>', true);
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+
+      // Yeniden Başlat butonu
+      restartBtn.addEventListener('click', function () {
+        try {
+          if (currentObjectUrl) {
+            gameFrame.src = currentObjectUrl;
+          } else {
+            gameFrame.src = 'kofte-boss-v66.html';
+          }
+          window.hideOverlay();
+        } catch (err) {
+          console.error('Yeniden başlatma hatası:', err);
+        }
+      });
+
+      // Hibrit Tam Ekran Açma / Kapatma (CSS .is-fullscreen + document.documentElement.requestFullscreen)
+      function enterHybridFullscreen() {
+        gameContainer.classList.add('is-fullscreen');
+        document.body.classList.add('has-fullscreen');
+
+        try {
+          const docEl = document.documentElement;
+          const reqFs =
+            docEl.requestFullscreen ||
+            docEl.webkitRequestFullscreen ||
+            docEl.mozRequestFullScreen ||
+            docEl.msRequestFullscreen;
+
+          if (reqFs && !document.fullscreenElement) {
+            const result = reqFs.call(docEl);
+            if (result && typeof result.catch === 'function') {
+              result.catch(function () {
+                // Önizleme ortamı gerçek tam ekranı engellerse CSS tam ekran modunda devam et
+              });
+            }
+          }
+        } catch (err) {
+          // Gerçek tam ekran desteklenmese de CSS tam ekran aktif kalır
+        }
+      }
+
+      function exitHybridFullscreen() {
+        gameContainer.classList.remove('is-fullscreen');
+        document.body.classList.remove('has-fullscreen');
+
+        try {
+          const exitFs =
+            document.exitFullscreen ||
+            document.webkitExitFullscreen ||
+            document.mozCancelFullScreen ||
+            document.msExitFullscreen;
+
+          if (exitFs && document.fullscreenElement) {
+            const result = exitFs.call(document);
+            if (result && typeof result.catch === 'function') {
+              result.catch(function () {});
+            }
+          }
+        } catch (err) {
+          // Hata olsa bile CSS tam ekran kapatıldı
+        }
+      }
+
+      function toggleHybridFullscreen() {
+        if (gameContainer.classList.contains('is-fullscreen')) {
+          exitHybridFullscreen();
+        } else {
+          enterHybridFullscreen();
+        }
+      }
+
+      fullscreenBtn.addEventListener('click', toggleHybridFullscreen);
+      exitFullscreenBtn.addEventListener('click', exitHybridFullscreen);
+
+      // F11 tuşu ile tam ekranı aç/kapat (ESC tuşu .is-fullscreen sınıfını kaldırmaz)
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'F11') {
+          event.preventDefault();
+          toggleHybridFullscreen();
+        }
+      });
+
+      // Aynı klasörde kofte-boss-v66.html var mı diye nazikçe kontrol et
+      // (file:// protokolünde fetch engellenirse kullanıcıya şık ipucu gösterilir)
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        fetch('kofte-boss-v66.html', { method: 'HEAD' })
+          .then(function (res) {
+            if (res.ok) {
+              setStatus('Yüklenen: <strong class="text-krem-acik font-normal">kofte-boss-v66.html</strong>', true);
+            } else {
+              setStatus('Oyun dosyası seçilmeyi bekliyor', false);
+              showOverlay();
+            }
+          })
+          .catch(function () {
+            setStatus('Dosya seçmek için butonu kullanın', false);
+            showOverlay();
+          });
+      }
+
+      gameFrame.addEventListener('load', function () {
+        if (currentObjectUrl) {
+          setStatus('Yüklenen: <strong class="text-krem-acik font-normal">' + escapeHtml(currentFileName) + '</strong>', true);
+        }
+      });
+
+      function escapeHtml(text) {
+        return text
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+    })();
+  </script>
+</body>
+</html>
